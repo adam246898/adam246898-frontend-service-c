@@ -70,10 +70,8 @@ export const api = {
   googleSync: () => request('POST', '/integrations/google/sync'),
   googleDisconnect: () => request('DELETE', '/integrations/google'),
 
-  // ===== service-a: Habits (Ahmed). Used by service-c pages for habit names and filters; Ahmed adds the rest here =====
+  // ===== habit list (read from service-a through the gateway): habit names for the calendar and milestones filters =====
   habits: (query = {}) => request('GET', '/habits', { query: { status: 'all', limit: 100, ...query } }),
-
-  // ===== service-b: Streaks and Checklists (Teeba). Teeba adds her calls here =====
 
   // ===== service-c: Time Management (Adam) =====
   dashboard: (range = '30d') => request('GET', '/dashboard', { query: { range } }),

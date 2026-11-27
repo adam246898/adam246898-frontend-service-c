@@ -1,6 +1,5 @@
-// Every page of the app, in one list, grouped by part. Each member adds their own pages here, and keeps the
-// files in their own folder: js/pages/service-a (Ahmed), js/pages/service-b (Teeba), js/pages/service-c (Adam),
-// js/pages/shared (the shared part: accounts, settings, Google Calendar, admin).
+// Every page of the app, in one list: js/pages/service-c (Adam) and js/pages/shared (the shared part:
+// accounts, settings, Google Calendar, admin).
 //   path: the address   title: shown in the top bar   roles: who may open it (contract 7)   nav: shown in the top bar
 // Admins never see personal habit pages (contract 7), so personal pages are roles: ['user'] only.
 
@@ -16,12 +15,6 @@ import { AdminUsersPage } from './pages/shared/AdminUsersPage.js';
 import { AdminAuditPage } from './pages/shared/AdminAuditPage.js';
 
 export const routes = [
-  // --- service-a: Habits (Ahmed). Add e.g.
-  //     { path: '/habits', title: 'My habits', page: HabitsPage, roles: ['user'], nav: true },
-
-  // --- service-b: Streaks and Checklists (Teeba). Add e.g.
-  //     { path: '/checklist', title: 'Today', page: ChecklistPage, roles: ['user'], nav: true },
-
   // --- service-c: Time Management (Adam) ---
   { path: '/dashboard', title: 'Dashboard', page: DashboardPage, roles: ['user'], nav: true },
   { path: '/calendar', title: 'Calendar', page: CalendarPage, roles: ['user'], nav: true },

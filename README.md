@@ -1,4 +1,7 @@
-# Ritual · Habit Tracker frontend (Group 03)
+# Ritual · Adam's frontend: service-c (Time Management) + the shared part
+
+Adam's own copy of his part of the Group 03 frontend: the **service-c** pages and the **shared part**
+(sign-in, settings, Google Calendar, admin). The team's full frontend lives in Teeba-Alani/habitTracker-frontend.
 
 The website of **Habit Tracker with Streaks**, in the team's **ritual.** design. Built with **HTML, CSS,
 JavaScript and React only**: React 18.3.1 is kept in `vendor/` (official production files) and components are
@@ -17,8 +20,6 @@ The browser only ever talks to the gateway at `/api` on the same site (contract 
 | Statistics | `/admin/analytics` | admin | service-c |
 | Users (deactivate / reactivate) | `/admin/users` | admin | shared service |
 | Audit log | `/admin/audit-logs` | admin | shared service |
-| Habit pages | `/habits` ... | user | service-a (Ahmed, `js/pages/service-a/`) |
-| Checklist, streaks, challenges, notes | `/checklist` ... | user | service-b (Teeba, `js/pages/service-b/`) |
 
 Admins only see admin pages; users only see personal pages (contract 7). The server checks this again.
 
@@ -49,8 +50,6 @@ js/main.js               starts the app: sign-in, routing, roles
 js/routes.js             THE LIST OF PAGES: add yours here
 js/lib/                  api.js (ONE file for every API call), session.js, router.js, format.js, react.js
 js/components/           Layout (header), brand (logo, Hero, StatTile), ui (Panel, Empty, Progress...), Pager
-js/pages/service-a/      Ahmed (service-a, Habits): see the README there
-js/pages/service-b/      Teeba (service-b, Streaks): see the README there
 js/pages/service-c/      Adam (service-c, Time): dashboard, calendar, milestones, admin statistics
 js/pages/shared/         shared part (built by Adam): sign-in, settings + Google Calendar, admin users, audit log
 nginx/                   nginx settings for the Docker image (security headers, /api proxy)
@@ -58,8 +57,8 @@ dev-server.js            local server for development (plain Node.js)
 tests/                   tests for the API file and the date helpers
 ```
 
-To add a page: create it in your folder, add its API calls to your section of `js/lib/api.js`, add one line to
-`js/routes.js`, and put page-only styles in `css/service-a.css` / `css/service-b.css` (link it in `index.html`).
+To add a page: create it in `js/pages/service-c/` or `js/pages/shared/`, add its API calls to `js/lib/api.js`,
+and add one line to `js/routes.js`.
 
 ## Security
 
